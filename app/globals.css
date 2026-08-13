@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+ * Values here are mirrored from lib/tokens.ts. Do not hand-edit a hex
+ * or font name in this file — change lib/tokens.ts, then update this
+ * block to match. See lib/tokens.ts for provenance notes on each color.
+ */
+:root {
+  --color-ink: #1c2120;
+  --color-paper: #fbf9ef;
+  --color-teal: #467381;
+  --color-stone: #c6c2b4;
+
+  /* Track accent defaults to the shared teal (audience: "all"). */
+  --color-accent: var(--color-teal);
+  --color-accent-text: var(--color-paper);
+}
+
+/*
+ * Audience track overrides. Set via data-track on the page wrapper in
+ * app/[slug]/page.tsx. Scoped to a wrapper div (not :root) because the
+ * root layout is shared across every campaign route; CSS custom
+ * properties still inherit down to every descendant from here.
+ */
+[data-track="male"] {
+  --color-accent: #bc9c22;
+  --color-accent-text: #1c2120;
+}
+
+[data-track="female"] {
+  --color-accent: #9b3d7c;
+  --color-accent-text: #fbf9ef;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --color-teal: var(--color-teal);
+  --color-stone: var(--color-stone);
+  --color-accent: var(--color-accent);
+  --color-accent-text: var(--color-accent-text);
+
+  --font-display: var(--font-anton);
+  --font-body: var(--font-dm-sans);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Respect reduced motion globally, per the aesthetic constraints. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
